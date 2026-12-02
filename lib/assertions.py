@@ -9,6 +9,9 @@ class Assertions:
             response_as_dict = response.json()
         except json.decoder.JSONDecodeError:
             assert False, f"Ответ не в формате JSON. Ответ {response.text}"
-
             assert name in response_as_dict, f"JSON ответа не имеет ключа {name}"
             assert response_as_dict[name] == expected_value, error_message
+
+
+
+
