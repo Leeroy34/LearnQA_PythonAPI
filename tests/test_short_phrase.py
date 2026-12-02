@@ -1,6 +1,6 @@
 
 
-class TestShortPhrase():
+class TestShortPhrase:
 
 
     def test_short_phrase(self):
