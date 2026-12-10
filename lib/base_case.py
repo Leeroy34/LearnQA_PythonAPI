@@ -1,5 +1,5 @@
 from requests import Response
-import json.decoder
+from datetime import datetime
 
 
 class BaseCase:
@@ -20,3 +20,17 @@ class BaseCase:
         assert name in response_as_dict, f"Ответ JSON не содержит ключа {name}"
 
         return response_as_dict[name]
+
+    def prepare_registration_data(self, email=None):
+        if email is None:
+            base_part = "learnqa"
+            domian = "example.com"
+            random_part = datetime.now().strftime("%m%d%Y%H%M%S")
+            email = f"{base_part}{random_part}@{domian}"
+
+        return {"password": "123",
+                'username': 'learnqa',
+                "firstName": "learnqa",
+                "lastName": "learnqa",
+                "email": email,
+                }
