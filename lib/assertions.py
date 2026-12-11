@@ -43,3 +43,9 @@ class Assertions:
         except json.decoder.JSONDecodeError:
             assert False, f"Ответ не в формате JSON. Ответ {response.text}"
             assert name not in response_as_dict, f"JSON ответа не должен иметь ключ {name}, но он есть"
+
+    @staticmethod
+    def assert_response_text(response, expected_text):
+        assert response.text == expected_text, (
+            f"Ожидаемый текст ошибки: {expected_text}, фактический: {response.text}"
+        )

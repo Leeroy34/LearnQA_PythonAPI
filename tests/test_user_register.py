@@ -1,3 +1,5 @@
+import pytest
+
 from lib.base_case import BaseCase
 from lib.assertions import Assertions
 from lib.my_requests import MyRequests
@@ -6,7 +8,7 @@ from lib.my_requests import MyRequests
 
 class TestUserRegister(BaseCase):
 
-    def test_create_user_succefully(self):
+    def test_create_user_successfully(self):
         data = self.prepare_registration_data()
 
         response = MyRequests.post("user", data=data)
@@ -23,4 +25,41 @@ class TestUserRegister(BaseCase):
         response = MyRequests.post("user", data=data)
 
         Assertions.assert_code_status_response(response, 400)
-        assert response.content.decode("utf-8") == f"Users with email '{email}' already exists", f'Неверное сообщение {response.content}'
+        Assertions.assert_response_text(response, f"Users with email '{email}' already exists")
+
+
+    def test_create_user_with_invalid_email(self):
+        email = "vinkotovexample.ru"
+        data = self.prepare_registration_data(email)
+
+        response = MyRequests.post("user", data=data)
+        Assertions.assert_code_status_response(response, 400)
+        Assertions.assert_response_text(response, "Invalid email format")
+
+
+    def test_create_user_with_one_symbol(self):
+        data = self.prepare_registration_data()
+        data["firstName"] = "a"
+
+        response = MyRequests.post("user", data=data)
+        Assertions.assert_code_status_response(response, 400)
+        Assertions.assert_response_text(response, "The value of 'firstName' field is too short")
+
+
+    def test_create_user_with_long_name(self):
+        data = self.prepare_registration_data()
+        data["firstName"] = "a" * 251
+
+        response = MyRequests.post("user", data=data)
+        Assertions.assert_code_status_response(response, 400)
+        Assertions.assert_response_text(response, "The value of 'firstName' field is too long")
+
+
+    @pytest.mark.parametrize("field", ["password", "username", "firstName", "lastName", "email"])
+    def test_create_user_without_required_field(self, field):
+        data = self.prepare_registration_data()
+        del data[field]
+
+        response = MyRequests.post("user", data=data)
+        Assertions.assert_code_status_response(response, 400)
+        Assertions.assert_response_text(response, f"The following required params are missed: {field}")
