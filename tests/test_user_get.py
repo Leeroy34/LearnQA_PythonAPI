@@ -30,3 +30,33 @@ class TestUserGet(BaseCase):
 
         expected_fields = ['username', 'email', 'firstName', 'lastName']
         Assertions.assert_json_has_keys(response2, expected_fields)
+
+
+    def test_get_user_details_auth_as_another_user(self):
+        register_data = self.prepare_registration_data()
+        response1 = MyRequests.post("user", data=register_data)
+
+        Assertions.assert_code_status_response(response1, 200)
+        other_user_id = self.get_json_value(response1, "id")
+
+        login_data = {
+            "email": "vinkotov@example.com",
+            "password": "1234",
+        }
+        response2 = MyRequests.post("user/login", data=login_data)
+
+        Assertions.assert_code_status_response(response2, 200)
+
+        auth_user_id = self.get_json_value(response2, "user_id")
+        assert str(auth_user_id) != str(other_user_id)
+
+        auth_sid = self.get_cookie(response2, "auth_sid")
+        token = self.get_headers(response2, "x-csrf-token")
+
+
+        response3 = MyRequests.get(f"user/{other_user_id}",
+                                   headers={'x-csrf-token': token},
+                                   cookies={'auth_sid': auth_sid})
+
+        Assertions.assert_code_status_response(response3, 200)
+        assert response3.json() == {"username": register_data["username"]}
