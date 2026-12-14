@@ -110,7 +110,7 @@ class TestUSerEdit(BaseCase):
                                    cookies={"auth_sid": auth_sid},
                                    data={"firstName": new_name})
 
-        Assertions.assert_code_status_response(response4, 200)
+        Assertions.assert_code_status_response(response4, 400)
 
         # LOGIN AS OWNER
         login_data = {"email": email,

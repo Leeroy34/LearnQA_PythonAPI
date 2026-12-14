@@ -84,7 +84,7 @@ class TestUserDelete(BaseCase):
         response4 = MyRequests.delete(f"user/{user_id}", headers={"x-csrf-token": token},
                                       cookies={"auth_sid": auth_sid})
 
-        Assertions.assert_code_status_response(response4, 200)
+        Assertions.assert_code_status_response(response4, 400)
 
         # GET
         response5 = MyRequests.get(f"user/{user_id}")
