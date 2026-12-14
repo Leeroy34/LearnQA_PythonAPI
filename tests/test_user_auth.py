@@ -1,12 +1,14 @@
+import allure
 import pytest
+from allure_commons.types import Severity
 
 from lib.base_case import BaseCase
 from lib.assertions import Assertions
 from lib.my_requests import MyRequests
-import allure
 
 
 @allure.epic('Авторизация')
+@allure.feature("Авторизация")
 class TestUserAuth(BaseCase):
     exclude_params = {
         ("no_cookie"),
@@ -25,6 +27,7 @@ class TestUserAuth(BaseCase):
         self.user_id_from_auth_method = self.get_json_value(response1, "user_id")
 
     @allure.description("Успешная авторизация по логину и паролю")
+    @allure.severity(Severity.CRITICAL)
     def test_user_auth(self):
 
         response2 = MyRequests.get("user/auth", headers={"x-csrf-token": self.token},
@@ -35,6 +38,7 @@ class TestUserAuth(BaseCase):
 
     @allure.description("Проверка авторизации без куки или токена")
     @pytest.mark.parametrize("condition", exclude_params)
+    @allure.severity(Severity.CRITICAL)
     def test_negative_auth_check(self, condition):
 
         if condition == "no_cookie":

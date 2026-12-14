@@ -1,9 +1,14 @@
+import allure
+from allure_commons.types import Severity
+
 from lib.base_case import BaseCase
 from lib.assertions import Assertions
 from lib.my_requests import MyRequests
 
 
+@allure.feature("Редактирование профиля")
 class TestUSerEdit(BaseCase):
+    @allure.severity(Severity.NORMAL)
     def test_edit_just_created_user(self):
         # REGISTER
         register_data = self.prepare_registration_data()
@@ -41,6 +46,7 @@ class TestUSerEdit(BaseCase):
 
         Assertions.assert_json_value_by_name(response4, "firstName", new_name, f"Неверное имя после редактирования")
 
+    @allure.severity(Severity.CRITICAL)
     def test_edit_user_without_auth(self):
         # REGISTER
         register_data = self.prepare_registration_data()
@@ -76,6 +82,7 @@ class TestUSerEdit(BaseCase):
         for field in ("username", "email", "firstName", "lastName"):
             assert self.get_json_value(response4, field) == register_data[field], f"Поле {field} изменилось"
 
+    @allure.severity(Severity.CRITICAL)
     def test_edit_user_as_another_user(self):
         # REGISTER
         register_data = self.prepare_registration_data()
@@ -129,6 +136,7 @@ class TestUSerEdit(BaseCase):
         for field in ("username", "email", "firstName", "lastName"):
             assert self.get_json_value(response6, field) == register_data[field], f"Поле {field} изменилось"
 
+    @allure.severity(Severity.NORMAL)
     def test_edit_user_with_invalid_email(self):
         # REGISTER
         register_data = self.prepare_registration_data()
@@ -167,6 +175,7 @@ class TestUSerEdit(BaseCase):
         for field in ("username", "email", "firstName", "lastName"):
             assert self.get_json_value(response4, field) == register_data[field], f"Поле {field} изменилось"
 
+    @allure.severity(Severity.NORMAL)
     def test_edit_user_with_one_symbol_first_name(self):
         # REGISTER
         register_data = self.prepare_registration_data()

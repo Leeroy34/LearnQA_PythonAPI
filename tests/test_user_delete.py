@@ -1,9 +1,14 @@
+import allure
+from allure_commons.types import Severity
+
 from lib.base_case import BaseCase
 from lib.assertions import Assertions
 from lib.my_requests import MyRequests
 
 
+@allure.feature("Удаление пользователя")
 class TestUserDelete(BaseCase):
+    @allure.severity(Severity.CRITICAL)
     def test_delete_protected_user(self):
         # LOGIN
         login_data = {"email": "vinkotov@example.com",
@@ -25,6 +30,7 @@ class TestUserDelete(BaseCase):
 
         Assertions.assert_code_status_response(response3, 200)
 
+    @allure.severity(Severity.NORMAL)
     def test_delete_just_created_user(self):
         # REGISTER
         register_data = self.prepare_registration_data()
@@ -54,6 +60,7 @@ class TestUserDelete(BaseCase):
 
         Assertions.assert_code_status_response(response4, 404)
 
+    @allure.severity(Severity.CRITICAL)
     def test_delete_user_as_another_user(self):
         # REGISTER
         register_data = self.prepare_registration_data()

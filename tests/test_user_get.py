@@ -1,8 +1,13 @@
+import allure
+from allure_commons.types import Severity
+
 from lib.base_case import BaseCase
 from lib.assertions import Assertions
 from lib.my_requests import MyRequests
 
+@allure.feature("Просмотр профиля")
 class TestUserGet(BaseCase):
+    @allure.severity(Severity.CRITICAL)
     def test_get_user_details_not_auth(self):
         response = MyRequests.get("user/2")
         Assertions.assert_json_has_key(response, "username")
@@ -11,6 +16,7 @@ class TestUserGet(BaseCase):
         Assertions.assert_json_has_no_key(response, "lastName")
 
 
+    @allure.severity(Severity.NORMAL)
     def test_get_user_details_auth_as_same_user(self):
         data = {
             "email": "vinkotov@example.com",
@@ -32,6 +38,7 @@ class TestUserGet(BaseCase):
         Assertions.assert_json_has_keys(response2, expected_fields)
 
 
+    @allure.severity(Severity.CRITICAL)
     def test_get_user_details_auth_as_another_user(self):
         register_data = self.prepare_registration_data()
         response1 = MyRequests.post("user", data=register_data)
